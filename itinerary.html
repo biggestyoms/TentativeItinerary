@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentative Itinerary - April 24-28</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes goldPulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(212, 175, 55, 0.6);
+            }
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            background: linear-gradient(135deg, #fdfbf7 0%, #fff9f0 100%);
+            color: #1a1a1a;
+            line-height: 1.8;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(244, 208, 63, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-banner {
+            width: 100%;
+            height: 550px;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1583327427275-c4f55f7c89c3?w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 100px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, #fdfbf7, transparent);
+        }
+
+        .hero-overlay {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-overlay .subtitle {
+            font-size: 1.3rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            font-weight: 300;
+            color: #f4d03f;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero-overlay h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5.5rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 12px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(45deg, #ffffff, #f4d03f, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+        }
+
+        .hero-overlay .dates {
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: #f4d03f;
+            font-weight: 400;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .decorative-line {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #d4af37, #f4d03f, #d4af37, transparent);
+            margin: 35px auto;
+            position: relative;
+            animation: goldPulse 2s ease-in-out infinite;
+        }
+
+        .decorative-line::before,
+        .decorative-line::after {
+            content: "◆";
+            position: absolute;
+            top: -8px;
+            color: #f4d03f;
+            font-size: 1.2rem;
+        }
+
+        .decorative-line::before {
+            left: -20px;
+        }
+
+        .decorative-line::after {
+            right: -20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 40px 100px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro-text {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #4a4a4a;
+            max-width: 750px;
+            margin: 0 auto 100px;
+            line-height: 2.2;
+            font-style: italic;
+            animation: fadeInUp 1.4s ease-out;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.1);
+        }
+
+        .day-block {
+            margin-bottom: 80px;
+            padding: 0;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .day-block:nth-child(1) { animation-delay: 0.2s; }
+        .day-block:nth-child(2) { animation-delay: 0.4s; }
+        .day-block:nth-child(3) { animation-delay: 0.6s; }
+        .day-block:nth-child(4) { animation-delay: 0.8s; }
+        .day-block:nth-child(5) { animation-delay: 1s; }
+
+        .day-block::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, #d4af37, #f4d03f, #d4af37);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .day-block:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(212, 175, 55, 0.25);
+        }
+
+        .day-block:hover::before {
+            opacity: 1;
+        }
+
+        .day-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+            filter: brightness(0.95);
+           
+        }
+
+        /* .day-block:hover .day-image {
+            transform: scale(1.08);
+            filter: brightness(1);
+        } */
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 350px;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+            pointer-events: none;
+        }
+
+        .day-content {
+            padding: 50px;
+            position: relative;
+        }
+
+        .day-header {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid #f4d03f;
+            position: relative;
+            background: linear-gradient(to right, rgba(244, 208, 63, 0.05), transparent);
+            padding: 20px;
+            margin: -20px -20px 30px -20px;
+        }
+
+        .day-number {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4af37, #f4d03f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0.15;
+            line-height: 1;
+            transition: all 0.4s ease;
+        }
+
+        .day-block:hover .day-number {
+            opacity: 0.25;
+            transform: scale(1.1);
+        }
+
+        .day-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .day-title::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #d4af37, transparent);
+        }
+
+        .day-date {
+            font-size: 1.3rem;
+            color: #d4af37;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .activities {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .activities li {
+            padding: 18px 0;
+            font-size: 1.2rem;
+            color: #333;
+            position: relative;
+            padding-left: 35px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .activities li:last-child {
+            border-bottom: none;
+        }
+
+        .activities li:before {
+            content: "◆";
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+            font-size: 1rem;
+            top: 18px;
+        }
+
+        .time-label {
+            font-weight: 700;
+            color: #1a1a1a;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+        }
+
+        .dress-code {
+            display: inline-block;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #f4d03f;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin-left: 15px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid #d4af37;
+        }
+
+        .dress-code.white {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            color: #1a1a1a;
+            border: 2px solid #1a1a1a;
+        }
+
+        .activity-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .mini-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: all 0.4s ease;
+            filter: grayscale(0%) brightness(0.95);
+        }
+
+        .mini-image:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.3);
+            filter: grayscale(0%) brightness(1);
+        }
+
+        .notes-section {
+            margin-top: 80px;
+            padding: 50px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 8px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .notes-section:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, #d4af37, #f4d03f, #d4af37);
+        }
+
+        .notes-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #f4d03f;
+            letter-spacing: 2px;
+        }
+
+        .notes-section p {
+            color: #e5e5e5;
+            font-size: 1.2rem;
+            line-height: 2;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 40px 0;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .footer p {
+            color: #666;
+            font-size: 1.1rem;
+            font-style: italic;
+        }
+
+        .pattern-overlay {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background-image: 
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(212, 175, 55, 0.03) 10px, rgba(212, 175, 55, 0.03) 20px);
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px 60px;
+            }
+
+            .hero-banner {
+                height: 400px;
+                background-attachment: scroll;
+            }
+
+            .hero-overlay h1 {
+                font-size: 3.2rem;
+            }
+
+            .hero-overlay .subtitle {
+                font-size: 1rem;
+                letter-spacing: 4px;
+            }
+
+            .day-content {
+                padding: 35px 25px;
+            }
+
+            .day-block {
+                margin-bottom: 50px;
+            }
+
+            .day-title {
+                font-size: 1.8rem;
+            }
+
+            .day-image {
+                height: 250px;
+            }
+
+            .image-overlay {
+                height: 250px;
+            }
+
+            .activities li {
+                font-size: 1.1rem;
+            }
+
+            .activity-gallery {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .mini-image {
+                height: 180px;
+            }
+
+            .notes-section {
+                padding: 40px 25px;
+            }
+
+            .day-number {
+                font-size: 5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-banner {
+                height: 350px;
+            }
+
+            .hero-overlay h1 {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+
+            .hero-overlay .dates {
+                font-size: 1.2rem;
+            }
+
+            .hero-overlay .subtitle {
+                font-size: 0.9rem;
+                letter-spacing: 3px;
+            }
+
+            .day-title {
+                font-size: 1.5rem;
+            }
+
+            .day-number {
+                font-size: 4rem;
+            }
+
+            .day-content {
+                padding: 30px 20px;
+            }
+
+            .day-image {
+                height: 220px;
+            }
+
+            .image-overlay {
+                height: 220px;
+            }
+
+            .dress-code {
+                display: block;
+                margin-left: 0;
+                margin-top: 12px;
+                text-align: center;
+                max-width: 220px;
+            }
+
+            .intro-text {
+                font-size: 1.15rem;
+                padding: 20px;
+            }
+
+            .mini-image {
+                height: 160px;
+            }
+
+            .notes-section h2 {
+                font-size: 1.7rem;
+            }
+
+            .notes-section p {
+                font-size: 1.05rem;
+            }
+
+            .decorative-line {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-banner">
+        <div class="hero-overlay">
+            <div class="subtitle">An Exclusive Experience</div>
+            <h1>Tentative Itinerary</h1>
+            <div class="decorative-line"></div>
+            <div class="dates">April 24 – April 28</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <p class="intro-text">
+            Join us for an unforgettable celebration of culture, luxury, and connection. 
+            Five extraordinary days curated for those who appreciate the finest things in life.
+        </p>
+
+        <div class="day-block">
+            <div style="position: relative;">
+                <img src="https://i.pinimg.com/1200x/f4/de/8b/f4de8b2a762dfd3ed9483b67491173ac.jpg" alt="Vibrant Ankara fabric patterns" class="day-image">
+                <div class="image-overlay"></div>
+            </div>
+            <div class="day-content">
+                <div class="day-header">
+                    <div class="day-number">01</div>
+                    <div class="day-title">Day One</div>
+                    <div class="day-date">April 24</div>
+                </div>
+                <ul class="activities">
+                    <li>Arrival & Welcome Reception</li>
+                    <li>Ankara Print Welcome Day - Showcase Your Style</li>
+                </ul>
+                <div class="pattern-overlay"></div>
+            </div>
+        </div>
+
+        <div class="day-block">
+            <div style="position: relative;">
+                <img src="https://i.pinimg.com/1200x/be/cd/d9/becdd9916eba555d9014ddaa49612f41.jpg" alt="Luxury Nigerian breakfast spread" class="day-image">
+                <div class="image-overlay"></div>
+            </div>
+            <div class="day-content">
+                <div class="day-header">
+                    <div class="day-number">02</div>
+                    <div class="day-title">Day Two</div>
+                    <div class="day-date">April 25</div>
+                </div>
+                <ul class="activities">
+                    <li><span class="time-label">Morning:</span> Breakfast with OluT</li>
+                    <li><span class="time-label">Afternoon:</span> Pool Party - Summer Vibes</li>
+                    <li><span class="time-label">Evening:</span> 90s Night Party - Throwback Glam</li>
+                </ul>
+                <div class="activity-gallery">
+                    <img src="https://i.pinimg.com/1200x/99/ce/39/99ce39730ac519da13ae765fafcfb2d7.jpg" alt="Luxury pool party vibes" class="mini-image">
+                    <img src="https://i.pinimg.com/1200x/fc/87/f8/fc87f845ad0b2edb1674c9ab6c52d085.jpg" alt="90s themed party celebration" class="mini-image">
+                </div>
+                <div class="pattern-overlay"></div>
+            </div>
+        </div>
+
+        <div class="day-block">
+            <div style="position: relative;">
+                <img src="https://i.pinimg.com/1200x/06/e1/1b/06e11b173b61ea0f8cc301ce75cfc413.jpg" alt="Luxury yacht on Lagos waters" class="day-image">
+                <div class="image-overlay"></div>
+            </div>
+            <div class="day-content">
+                <div class="day-header">
+                    <div class="day-number">03</div>
+                    <div class="day-title">Day Three</div>
+                    <div class="day-date">April 26</div>
+                </div>
+                <ul class="activities">
+                    <li>All-White Party <span class="dress-code white">All-White Attire</span></li>
+                    <li>Boat Cruise Experience - Luxury on the Water</li>
+                </ul>
+                <div class="activity-gallery">
+                    <img src="https://i.pinimg.com/1200x/81/f8/4b/81f84bc570c287f5ece3641ca230d716.jpg" alt="All white party elegance" class="mini-image">
+                    <img src="https://i.pinimg.com/736x/ce/1c/48/ce1c4833b00bd99936b823adb7644606.jpg" alt="Elegant yacht celebration" class="mini-image">
+                </div>
+                <div class="pattern-overlay"></div>
+            </div>
+        </div>
+
+        <div class="day-block">
+            <div style="position: relative;">
+                <img src="https://i.pinimg.com/736x/2b/75/1a/2b751a2225fe1c959419ccafe8b1f9b6.jpg" alt="Elegant black tie dinner party" class="day-image">
+                <div class="image-overlay"></div>
+            </div>
+            <div class="day-content">
+                <div class="day-header">
+                    <div class="day-number">04</div>
+                    <div class="day-title">Day Four</div>
+                    <div class="day-date">April 27</div>
+                </div>
+                <ul class="activities">
+                    <li>Black Tie Dinner Party with OluT <span class="dress-code">Black Tie</span></li>
+                </ul>
+                <div class="activity-gallery">
+                    <img src="https://i.pinimg.com/1200x/bb/de/21/bbde2138c475f81cce298d07c8dcd82e.jpg" class="mini-image">
+                    <img src="https://i.pinimg.com/1200x/b0/0d/7d/b00d7d9939bd8b6f47c63633438138dc.jpg" alt="Fine dining luxury" class="mini-image">
+                </div>
+                <div class="pattern-overlay"></div>
+            </div>
+        </div>
+
+        <div class="day-block">
+            <div style="position: relative;">
+                <img src="https://i.pinimg.com/736x/06/5a/eb/065aebaf3be4a29393a9284f5834ff6b.jpg" alt="Beautiful farewell brunch setting" class="day-image">
+                <div class="image-overlay"></div>
+            </div>
+            <div class="day-content">
+                <div class="day-header">
+                    <div class="day-number">05</div>
+                    <div class="day-title">Day Five</div>
+                    <div class="day-date">April 28</div>
+                </div>
+                <ul class="activities">
+                    <li>Departure</li>
+                    <li>Farewell Brunch - Until We Meet Again</li>
+                </ul>
+                <div class="pattern-overlay"></div>
+            </div>
+        </div>
+
+        <div class="notes-section">
+            <h2>Dress Code & Details</h2>
+            <p>Please note the dress codes for our special evening events. The All-White Party on Day 3 calls for elegant all-white attire, while the Black Tie Dinner Party on Day 4 requires formal black tie dress. We look forward to celebrating these memorable moments with you in style and sophistication.</p>
+        </div>
+
+        <div class="footer">
+            <div class="decorative-line"></div>
+            <p>Crafted with love for an unforgettable celebration ✨</p>
+        </div>
+    </div>
+</body>
+</html>
